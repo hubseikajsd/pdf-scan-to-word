@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 中间产物（跑一遍一本书就会生成几十个目录，不进仓库）
+pages/
+ocr3/
+dump*/
+draft/
+fixed*/
+img*/
+figures*.md
+tables*.json
+golden/
+
+# 成品与原始书稿
+*.docx
+book.pdf
