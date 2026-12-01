@@ -28,14 +28,14 @@ pip install pymupdf python-docx Pillow numpy opencv-python scipy beautifulsoup4 
 # 目录页码校准需要 LibreOffice（soffice 命令）
 ```
 
-OCR 走外部服务（脚本 02 里配置 endpoint / key），不依赖本地 tesseract。
+OCR 依赖本机的 `mediakit-cli`（`mediakit-cli image image-ocr`），不依赖本地 tesseract，也无需在脚本里填 endpoint 或密钥。换 OCR 后端时只改 `scripts/02_ocr.sh` 里那一行命令即可。
 
 ## 快速开始
 
 ```bash
 python3 scripts/00_selfcheck.py                  # 自检：脚本齐全、依赖、规则可加载
 python3 scripts/01_render.py  --pdf book.pdf --out pages --dpi 300
-bash    scripts/02_ocr.sh     --pages pages --out ocr3
+bash    scripts/02_ocr.sh     pages ocr3 4        # 位置参数：图片目录 输出目录 并发数
 python3 scripts/03_rows.py    --ocr ocr3 --out dump_new
 python3 scripts/07_gen_draft.py --pdf book.pdf --work . --dump-dir dump_new --skip 1-13
 python3 scripts/08_normalize.py --src draft --out fixed
@@ -44,6 +44,7 @@ python3 scripts/10_merge.py   --dir fixed2 --out 全稿.md --min-page 14
 # 图与表（有图版/表格的书必跑）
 python3 scripts/13_extract_textfigures.py --pages pages --rows dump_new --out img3
 python3 scripts/15_extract_tables.py      --pages pages --rows dump_new --out img4
+# figures_text.md 由 13 产出，tables.json 由 15 产出；书末无彩图版时 figures_plates.md 用空文件占位
 python3 scripts/14_insert_figures.py --md 全稿.md --textfigs figures_text.md \
         --plates figures_plates.md --tables tables.json --tables-grid tables_grid.md --out 全稿_fig.md
 python3 scripts/04_build_docx.py   --src 全稿_fig.md --out book.docx --title 书名 --author 作者
@@ -61,4 +62,4 @@ python3 scripts/05_toc_calibrate.py --src 全稿_fig.md --out book.docx --title 
 
 ## 许可
 
-内部工作流，未附许可证；如需开源请自行补充 LICENSE。
+MIT License，见 [LICENSE](LICENSE)。用于商业项目或二次分发时保留版权声明即可。
