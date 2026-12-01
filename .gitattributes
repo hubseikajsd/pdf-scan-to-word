@@ -1,0 +1,17 @@
+# 统一换行：仓库内一律 LF，避免 Windows 检出把 .sh 变成 CRLF 后
+# 在 Linux/macOS 上执行报 "bad interpreter: /bin/bash^M"
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.py   text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+*.txt  text eol=lf
+
+# 二进制资源不做换行转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.docx binary
+*.pdf binary
+*.zip binary
